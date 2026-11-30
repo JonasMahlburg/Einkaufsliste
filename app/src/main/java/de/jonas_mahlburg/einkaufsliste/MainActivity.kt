@@ -2,6 +2,7 @@ package de.jonas_mahlburg.einkaufsliste
 
 import android.os.Bundle
 import android.text.InputType
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.ListView
@@ -35,20 +36,27 @@ class MainActivity : AppCompatActivity() {
         itemAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, shoppingItems)
         lvTodoList.adapter = itemAdapter
 
+        lvTodoList.onItemLongClickListener = AdapterView.OnItemLongClickListener { arg0, arg1, pos, id ->
+            shoppingItems.removeAt(pos)
+            itemAdapter.notifyDataSetChanged()
+            Toast.makeText(applicationContext, "Element gelöscht", Toast.LENGTH_SHORT).show()
+            true
+        }
+
         fab.setOnClickListener {
-            var builder = AlertDialog.Builder(this)
+            val builder = AlertDialog.Builder(this)
             builder.setTitle("Hinzufügen")
 
-            var input = EditText(this)
+            val input = EditText(this)
             input.hint = "Text eingeben"
             input.inputType = InputType.TYPE_CLASS_TEXT
             builder.setView(input)
 
-            builder.setPositiveButton("OK") { dialog, which ->
-                shoppingItems.add(input.text.toString())
+            builder.setPositiveButton("OK") { _, _ ->
+                itemAdapter.add(input.text.toString())
             }
 
-            builder.setNegativeButton("Abbrechen") { dialog, which ->
+            builder.setNegativeButton("Abbrechen") { _, _ ->
                 Toast.makeText(applicationContext, "Abgebrochen", Toast.LENGTH_SHORT).show()
             }
 
