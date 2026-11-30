@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
         itemAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, shoppingItems)
         lvTodoList.adapter = itemAdapter
 
-        lvTodoList.onItemLongClickListener = AdapterView.OnItemLongClickListener { arg0, arg1, pos, id ->
+        lvTodoList.onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ ->
             shoppingItems.removeAt(pos)
             itemAdapter.notifyDataSetChanged()
             Toast.makeText(applicationContext, "Element gelöscht", Toast.LENGTH_SHORT).show()
